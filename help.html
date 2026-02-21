@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Playing Obscurant — Help</title>
+  <style>
+    :root {
+      --jade: #41a372;
+      --jade-dark: #2d7a54;
+      --bg: #1a1a2e;
+      --card-bg: #16213e;
+      --text: #e0e0e0;
+      --text-muted: #a0a0b0;
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+    }
+    header {
+      background: linear-gradient(135deg, var(--card-bg), var(--bg));
+      border-bottom: 2px solid var(--jade);
+      padding: 2rem 1rem;
+      text-align: center;
+    }
+    header h1 {
+      font-size: 2rem;
+      color: var(--jade);
+    }
+    nav {
+      text-align: center;
+      padding: 1rem;
+      background: var(--card-bg);
+    }
+    nav a {
+      color: var(--jade);
+      text-decoration: none;
+      margin: 0 1rem;
+      font-weight: 500;
+    }
+    nav a:hover { text-decoration: underline; }
+    main {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 2rem 1.2rem;
+    }
+    h2 {
+      color: var(--jade);
+      margin: 2rem 0 0.8rem;
+      font-size: 1.4rem;
+      border-bottom: 1px solid #333;
+      padding-bottom: 0.3rem;
+    }
+    h2:first-of-type { margin-top: 0; }
+    p { margin-bottom: 1rem; }
+    .legend-img {
+      text-align: center;
+      margin: 1.5rem 0;
+    }
+    .legend-img img {
+      max-width: 360px;
+      width: 100%;
+      border-radius: 12px;
+      border: 1px solid #333;
+    }
+    .marker-list {
+      list-style: none;
+      padding: 0;
+    }
+    .marker-list li {
+      padding: 0.8rem 0;
+      border-bottom: 1px solid #222;
+    }
+    .marker-list li:last-child { border-bottom: none; }
+    .marker-label {
+      color: var(--jade);
+      font-weight: 600;
+    }
+    a { color: var(--jade); }
+    footer {
+      text-align: center;
+      padding: 2rem 1rem;
+      color: var(--text-muted);
+      font-size: 0.85rem;
+      border-top: 1px solid #333;
+      margin-top: 3rem;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>Playing Obscurant</h1>
+</header>
+
+<nav>
+  <a href="index.html">Home</a>
+  <a href="help.html">How to Play</a>
+</nav>
+
+<main>
+
+  <div class="legend-img">
+    <img src="images/legend.png" alt="Obscurant game legend showing ray interactions">
+  </div>
+
+  <h2>Instructions</h2>
+  <p>
+    Tap the <strong>New Game</strong> button, which slides away to reveal a tray of
+    targets beneath. If the New Game button isn't visible, it means a game is
+    already in progress. You can tap the <strong>Finished</strong> button on the left
+    to clear it out and start over.
+  </p>
+  <p>
+    Tap a <strong>ray bay</strong> (one of the 32 five-sided red shapes around the
+    outside) to fire a ray. In order to fire precisely the one you want, you can
+    hold your finger down on the edge and an orange halo will appear around the
+    ray that's going to fire when you release. You can slide your finger along
+    the edge to position this halo, releasing on the ray bay you intended.
+  </p>
+  <p>
+    Place your guesses on the grid by tapping a cell to summon a target from the
+    tray. You can drag placed targets. Dragging them off the board returns them
+    to the tray.
+  </p>
+  <p>
+    When you're satisfied with your guesses, tap the <strong>Finished</strong>
+    button to reveal the targets' true locations, see the ray paths, and your
+    final score.
+  </p>
+  <p>
+    Tap the hamburger menu in the upper left to open the settings menu. When a
+    game is finished, you can change the settings for the next game.
+  </p>
+
+  <h2>Understanding Ray Paths</h2>
+  <p>
+    Rays travel in a straight line out of the bay, unless stopped, bounced, or
+    returned by intervening targets. When the ray has finished its journey, the
+    ray bay is covered with a marker indicating what happened:
+  </p>
+  <ul class="marker-list">
+    <li>
+      <span class="marker-label">Stopped (red marker):</span>
+      Like a stop sign, a red marker means the ray hit a target head-on.
+    </li>
+    <li>
+      <span class="marker-label">Bounced (matching pair):</span>
+      The ray passed within one cell of a target and bounced off its "corner."
+      Rays always bounce at 90 degrees. Think of the target as being surrounded
+      by a field of eight cells (something Obscurant encourages with its pulsing
+      halos around the targets): the ray is bounced 90 degrees away from the
+      target. Both the ray bay from which the ray was fired and the bay in which
+      it ended are marked with matching symbols. The path is symmetric: if you
+      had fired the ray from the end of the path, the result would have been the
+      same, so matching markers are appropriate.
+    </li>
+    <li>
+      <span class="marker-label">Returned (single marker):</span>
+      A special case of bouncing where the ray returns to the very same bay from
+      which it was fired. This can happen if the ray tries to pass between two
+      targets separated by one cell, or when a target is on the edge of the
+      board immediately to one side or the other of the ray bay.
+    </li>
+  </ul>
+  <p>
+    This <a href="https://en.wikipedia.org/wiki/Black_Box_(game)">Wikipedia article</a>
+    has an excellent explanation with more detailed examples.
+  </p>
+
+  <h2>Scoring</h2>
+  <p>
+    Lower scores are better: the object is to find the hidden targets with the
+    fewest rays fired. Each marker that appears around the outside of the board
+    adds one to the score. Thus, a ray stop and a ray return each add one, but a
+    ray bounce requiring matching markers will add two.
+  </p>
+  <p>
+    When you are finished placing each of the targets in the tray where you
+    believe they are, tap the <strong>Finished</strong> button and red crosshairs
+    will rotate in to indicate where the targets truly were hidden. Each missed
+    target adds five points to your score.
+  </p>
+
+  <h2>Handicaps</h2>
+  <p>
+    Starting a game with the <strong>show ray trails</strong> handicap will double
+    your score; seeing exactly where the rays travel is a significant assist.
+  </p>
+  <p>
+    Starting a game with the <strong>keep targets off edge</strong> handicap will
+    also double your score. Using both handicaps will quadruple it.
+  </p>
+  <p>
+    You cannot change handicaps or the number of targets once a game is underway.
+  </p>
+
+</main>
+
+<footer>
+  &copy; 2025 Derek T. Jones
+</footer>
+
+</body>
+</html>
